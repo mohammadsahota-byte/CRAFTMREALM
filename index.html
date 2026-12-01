@@ -1,0 +1,1830 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftRealm | Minecraft Fan &amp; Survival Guide</title>
+
+  <!-- Google Fonts: Pixel Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'cursive'],
+            vt: ['"VT323"', 'monospace'],
+          },
+          colors: {
+            mc: {
+              grass: '#5b8731',
+              grassLight: '#7cbd3b',
+              grassDark: '#3f611e',
+              dirt: '#866043',
+              dirtDark: '#593d29',
+              stone: '#7d7d7d',
+              stoneDark: '#4f4f4f',
+              cobble: '#636363',
+              wood: '#9c7f4e',
+              woodDark: '#6b532d',
+              diamond: '#33ebcb',
+              gold: '#fcee4b',
+              redstone: '#ff2a2a',
+              emerald: '#17dd62',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+    }
+
+    body {
+      background-color: #1c1917;
+      color: #f5f5f4;
+      font-family: 'VT323', monospace;
+      font-size: 1.25rem;
+      overflow-x: hidden;
+    }
+
+    .bg-mc-dirt {
+      background-color: #593d29;
+      background-image:
+        linear-gradient(45deg, #4b3221 25%, transparent 25%),
+        linear-gradient(-45deg, #4b3221 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #684831 75%),
+        linear-gradient(-45deg, transparent 75%, #3f291b 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+    }
+
+    .bg-mc-stone {
+      background-color: #555555;
+      background-image:
+        radial-gradient(#464646 20%, transparent 20%),
+        radial-gradient(#686868 20%, transparent 20%);
+      background-position: 0 0, 16px 16px;
+      background-size: 32px 32px;
+    }
+
+    .bg-mc-deepslate {
+      background-color: #26262b;
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 50%, transparent 50%),
+        linear-gradient(rgba(0, 0, 0, 0.28) 50%, transparent 50%);
+      background-size: 24px 24px;
+    }
+
+    .grass-border-top {
+      position: relative;
+      border-top: 12px solid #5b8731;
+    }
+
+    .grass-border-top::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background-image: linear-gradient(
+        90deg,
+        #5b8731 0%,
+        #5b8731 15%,
+        #7cbd3b 15%,
+        #7cbd3b 30%,
+        #497024 30%,
+        #497024 50%,
+        #5b8731 50%,
+        #5b8731 75%,
+        #7cbd3b 75%,
+        #7cbd3b 90%,
+        #497024 90%,
+        #497024 100%
+      );
+      background-size: 96px 12px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+    }
+
+    .mc-btn {
+      background-color: #7d7d7d;
+      color: #ffffff;
+      text-shadow: 2px 2px 0px #383838;
+      border: 3px solid #1e1e1e;
+      box-shadow:
+        inset 3px 3px 0px #b5b5b5,
+        inset -3px -3px 0px #4c4c4c;
+      transition: transform 0.08s ease, background-color 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mc-btn:hover {
+      background-color: #8c9eff;
+      box-shadow:
+        inset 3px 3px 0px #bdc6ff,
+        inset -3px -3px 0px #5262b8;
+      text-shadow: 2px 2px 0px #2b3469;
+    }
+
+    .mc-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset 3px 3px 0px #4c4c4c,
+        inset -3px -3px 0px #b5b5b5;
+    }
+
+    .mc-btn-green {
+      background-color: #3c8527;
+      color: #ffffff;
+      text-shadow: 2px 2px 0px #1d4212;
+      border: 3px solid #142b0d;
+      box-shadow:
+        inset 3px 3px 0px #6cc349,
+        inset -3px -3px 0px #265718;
+      transition: transform 0.08s ease, background-color 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mc-btn-green:hover:not(:disabled) {
+      background-color: #499e30;
+      box-shadow:
+        inset 3px 3px 0px #84e05f,
+        inset -3px -3px 0px #2d691c;
+    }
+
+    .mc-btn-green:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .mc-gui-panel {
+      background-color: #c6c6c6;
+      color: #3f3f3f;
+      border: 4px solid #1e1e1e;
+      box-shadow:
+        inset 4px 4px 0px #ffffff,
+        inset -4px -4px 0px #555555,
+        0 12px 25px rgba(0, 0, 0, 0.65);
+    }
+
+    .mc-slot {
+      background-color: #8b8b8b;
+      border-top: 3px solid #373737;
+      border-left: 3px solid #373737;
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
+      transition: background-color 0.1s ease;
+    }
+
+    .mc-slot:hover {
+      background-color: #a3a3a3;
+    }
+
+    .mc-slot.selected-slot {
+      outline: 3px solid #fcee4b;
+      background-color: #9e9e9e;
+      z-index: 10;
+    }
+
+    @keyframes floatVoxel {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-16px) rotate(7deg);
+      }
+    }
+
+    .animate-voxel {
+      animation: floatVoxel 5s ease-in-out infinite;
+    }
+
+    .animate-voxel-delayed {
+      animation: floatVoxel 6.5s ease-in-out 1.4s infinite;
+    }
+
+    @keyframes soundPop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.65);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -140%) scale(1.1);
+      }
+    }
+
+    .sound-toast {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      color: #fcee4b;
+      text-shadow: 2px 2px 0 #000;
+      z-index: 9999;
+      animation: soundPop 0.75s ease-out forwards;
+    }
+
+    .pixel-shadow {
+      text-shadow: 3px 3px 0px #1e1e1e;
+    }
+
+    .pixel-shadow-lg {
+      text-shadow: 4px 4px 0px #1a1a1a, 6px 6px 0px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes enchantGlint {
+      0% {
+        filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.75)) brightness(1.05);
+      }
+      50% {
+        filter: drop-shadow(0 0 14px rgba(216, 180, 254, 1)) brightness(1.25) hue-rotate(15deg);
+      }
+      100% {
+        filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.75)) brightness(1.05);
+      }
+    }
+
+    .enchanted-glint {
+      animation: enchantGlint 2.2s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #292524;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #5b8731;
+      border: 2px solid #1c1917;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7cbd3b;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mc-grass selection:text-white">
+
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR WITH LOGO, LINKS, ATMOSPHERE SWITCHER & XP BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur-sm border-b-4 border-mc-grass shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Pixel Grass Block Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0" data-sound="*pop*">
+          <div class="w-10 h-10 border-2 border-stone-950 shadow-md overflow-hidden flex flex-col shrink-0 group-hover:scale-105 transition-transform">
+            <div class="h-3.5 bg-mc-grassLight border-b-2 border-mc-grassDark"></div>
+            <div class="flex-1 bg-mc-dirt relative">
+              <span class="absolute top-1 left-2 w-1.5 h-1.5 bg-mc-dirtDark"></span>
+              <span class="absolute bottom-1 right-2 w-2 h-1.5 bg-mc-dirtDark"></span>
+            </div>
+          </div>
+          <div>
+            <span class="font-pixel text-sm sm:text-lg text-white tracking-wider pixel-shadow block">
+              CRAFT<span class="text-mc-grassLight">REALM</span>
+            </span>
+            <span class="text-[11px] text-stone-400 tracking-widest uppercase block -mt-1 hidden sm:block">
+              Fan &amp; Survival Guide
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-2" aria-label="Primary Navigation">
+          <a href="#crafting-guide" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Crafting</a>
+          <a href="#enchanting-lab" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Enchants</a>
+          <a href="#brewing-lab" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Brewing</a>
+          <a href="#mob-compendium" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Mobs</a>
+          <a href="#biomes-showcase" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Biomes</a>
+          <a href="#survival-quiz" class="mc-btn px-3 py-2 font-pixel text-[10px]" data-sound="*click*">Quiz</a>
+        </nav>
+
+        <!-- XP Level Bar & Atmosphere Switcher -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-stone-950 border-2 border-mc-emerald px-2.5 py-1.5 min-w-[116px] sm:min-w-[132px]" title="XP earned from crafting, enchanting, brewing, and quiz answers">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-pixel text-[9px] sm:text-[10px] text-mc-emerald">LVL <span id="globalXpLevel" class="text-white">30</span></span>
+              <span class="font-pixel text-[8px] text-stone-400"><span id="xpProgressPct">60</span>%</span>
+            </div>
+            <div class="w-full h-2 bg-stone-800 border border-stone-950 overflow-hidden">
+              <div id="xpProgressBar" class="h-full bg-mc-emerald transition-all duration-300" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center bg-stone-950 border-2 border-stone-700 p-0.5" role="group" aria-label="Atmosphere Switcher">
+            <button type="button" class="atmo-btn px-2 py-1 font-pixel text-[9px] bg-sky-600 text-white" data-atmo="day" title="Overworld Daylight" data-sound="*click*">☀️</button>
+            <button type="button" class="atmo-btn px-2 py-1 font-pixel text-[9px] text-stone-400 hover:text-white" data-atmo="night" title="Overworld Midnight" data-sound="*click*">🌙</button>
+            <button type="button" class="atmo-btn px-2 py-1 font-pixel text-[9px] text-stone-400 hover:text-white" data-atmo="nether" title="The Nether" data-sound="*click*">🔥</button>
+          </div>
+
+          <button id="mobileMenuBtn" type="button" class="xl:hidden mc-btn p-2.5 font-pixel text-[10px]" aria-label="Toggle Menu" data-sound="*click*">
+            MENU
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-stone-900 border-t-2 border-stone-700 px-4 pt-3 pb-5 grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <a href="#crafting-guide" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Crafting</a>
+      <a href="#enchanting-lab" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Enchants</a>
+      <a href="#brewing-lab" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Brewing</a>
+      <a href="#mob-compendium" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Mobs</a>
+      <a href="#biomes-showcase" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Biomes</a>
+      <a href="#survival-quiz" class="block mc-btn px-3 py-2.5 font-pixel text-[10px] text-center mobile-nav-link" data-sound="*click*">Quiz</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. HERO SECTION WITH FLOATING VOXELS & ATMOSPHERE LAYERS
+       ========================================================================= -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-sky-500 via-sky-700 to-stone-900 pt-16 pb-24 sm:pt-24 sm:pb-32 transition-colors duration-700">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <!-- Daylight Clouds -->
+      <div id="heroClouds">
+        <div class="absolute top-10 left-[8%] w-36 h-9 bg-white/25 shadow-[18px_8px_0_rgba(255,255,255,0.18)]"></div>
+        <div class="absolute top-24 right-[10%] w-48 h-10 bg-white/20 shadow-[-22px_8px_0_rgba(255,255,255,0.14)]"></div>
+        <div class="hidden md:block absolute top-44 left-[28%] w-28 h-7 bg-white/15"></div>
+      </div>
+
+      <!-- Midnight Stars -->
+      <div id="heroStars" class="hidden">
+        <span class="absolute top-12 left-[15%] w-2 h-2 bg-white animate-pulse"></span>
+        <span class="absolute top-20 left-[42%] w-1.5 h-1.5 bg-yellow-200"></span>
+        <span class="absolute top-10 right-[22%] w-2 h-2 bg-white animate-pulse"></span>
+        <span class="absolute top-36 left-[25%] w-1.5 h-1.5 bg-sky-200"></span>
+        <span class="absolute top-32 right-[35%] w-2 h-2 bg-white"></span>
+        <span class="absolute top-16 left-[68%] w-1.5 h-1.5 bg-yellow-100 animate-pulse"></span>
+      </div>
+
+      <!-- Nether Embers -->
+      <div id="heroEmbers" class="hidden">
+        <span class="absolute bottom-24 left-[18%] w-2 h-2 bg-orange-400 animate-bounce"></span>
+        <span class="absolute top-24 left-[38%] w-2 h-2 bg-yellow-300 animate-pulse"></span>
+        <span class="absolute bottom-36 right-[24%] w-2.5 h-2.5 bg-red-500 animate-bounce"></span>
+        <span class="absolute top-16 right-[40%] w-2 h-2 bg-orange-300 animate-pulse"></span>
+      </div>
+
+      <!-- Floating Voxel Blocks -->
+      <div class="hidden sm:block absolute top-20 left-[10%] w-12 h-12 bg-stone-600 border-2 border-stone-900 animate-voxel shadow-lg">
+        <span class="absolute top-2 left-2 w-2 h-2 bg-mc-diamond"></span>
+        <span class="absolute bottom-3 right-2 w-3 h-2 bg-mc-diamond"></span>
+        <span class="absolute top-5 right-3 w-2 h-2 bg-mc-diamond"></span>
+      </div>
+
+      <div class="hidden md:flex flex-col absolute bottom-28 left-[14%] w-12 h-12 border-2 border-stone-950 animate-voxel-delayed shadow-lg">
+        <div class="h-3.5 bg-red-600"></div>
+        <div class="h-5 bg-stone-100 flex items-center justify-center font-pixel text-[8px] text-black">TNT</div>
+        <div class="h-3.5 bg-red-600"></div>
+      </div>
+
+      <div class="hidden sm:block absolute top-28 right-[12%] w-11 h-11 bg-yellow-400 border-2 border-yellow-700 animate-voxel-delayed shadow-lg">
+        <div class="w-full h-full border-t-4 border-l-4 border-yellow-200/70"></div>
+      </div>
+
+      <div class="hidden lg:block absolute bottom-32 right-[16%] w-10 h-10 bg-mc-emerald border-2 border-emerald-900 animate-voxel shadow-lg">
+        <div class="w-full h-full border-t-4 border-l-4 border-emerald-200/70"></div>
+      </div>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-stone-950/80 border-2 border-mc-emerald px-4 py-1.5 mb-7 shadow-md">
+        <span class="w-2.5 h-2.5 bg-mc-emerald"></span>
+        <span id="heroAtmosphereTag" class="font-pixel text-[10px] sm:text-xs text-mc-emerald uppercase tracking-wider">
+          Overworld Daylight &bull; Interactive Survival Guide
+        </span>
+      </div>
+
+      <h1 class="font-pixel text-3xl sm:text-5xl lg:text-6xl text-white leading-snug sm:leading-tight pixel-shadow-lg max-w-4xl mx-auto mb-6">
+        EXPLORE THE WORLD OF <span class="text-mc-grassLight">CRAFT</span><span class="text-mc-diamond">REALM</span>
+      </h1>
+
+      <p class="text-2xl sm:text-3xl text-sky-100 max-w-3xl mx-auto mb-10 leading-relaxed drop-shadow">
+        Interactive 3&times;3 Crafting Table, Enchanting Altar, Brewing Lab, 12-Mob Bestiary, Iconic Biomes &amp; Survival Quiz
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 max-w-2xl mx-auto">
+        <a href="#crafting-guide" class="w-full sm:w-auto mc-btn-green px-7 py-4 font-pixel text-xs flex items-center justify-center gap-2.5" data-sound="*anvil clang*">
+          <span>&#9935;</span>
+          <span>Jump to Crafting Table</span>
+        </a>
+        <a href="#mob-compendium" class="w-full sm:w-auto mc-btn px-7 py-4 font-pixel text-xs flex items-center justify-center gap-2.5" data-sound="*growl*">
+          <span>&#128126;</span>
+          <span>Explore 12 Mobs</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. INTERACTIVE 3x3 CRAFTING TABLE SIMULATOR
+       ========================================================================= -->
+  <section id="crafting-guide" class="grass-border-top bg-mc-stone py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-pixel text-xs text-mc-gold uppercase tracking-widest block mb-2">Workbench Simulator &bull; +2 XP Per Craft</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">3&times;3 CRAFTING TABLE</h2>
+        <p class="text-xl sm:text-2xl text-stone-100 max-w-2xl mx-auto">
+          Pick a material from your hotbar, place items on the 3&times;3 grid or use the Recipe Book presets, and store crafted items in your inventory.
+        </p>
+      </div>
+
+      <div class="mc-gui-panel p-5 sm:p-8 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b-2 border-stone-400 pb-3">
+          <div class="flex items-center gap-3">
+            <h3 class="font-pixel text-sm sm:text-base text-stone-800">Crafting</h3>
+            <div class="bg-stone-800 border-2 border-stone-950 px-3 py-1 flex items-center gap-2">
+              <span class="text-sm">&#127890;</span>
+              <span class="font-pixel text-[10px] text-mc-emerald">Crafted: <span id="craftedInventoryCount" class="text-white">0</span></span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="recipeBookToggle" type="button" class="mc-btn px-3 py-1.5 font-pixel text-[10px]" data-sound="*page turn*">
+              &#128214; Recipe Book
+            </button>
+            <button id="clearGridBtn" type="button" class="mc-btn px-3 py-1.5 font-pixel text-[10px]" data-sound="*pop*">
+              &#10006; Clear Grid
+            </button>
+          </div>
+        </div>
+
+        <!-- Recipe Book Quick-Fill Panel -->
+        <div id="recipeBookDrawer" class="mb-6 bg-stone-800 text-stone-100 p-4 border-4 border-stone-950">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-pixel text-xs text-mc-gold">RECIPE BOOK QUICK-FILL</span>
+            <span class="font-pixel text-[10px] text-stone-400">Click any recipe to auto-fill</span>
+          </div>
+          <div id="recipePresetsContainer" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2"></div>
+        </div>
+
+        <!-- 3x3 Grid + Arrow + Output Slot -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 my-4">
+          <div id="craftingGrid" class="grid grid-cols-3 gap-1.5 bg-stone-500 p-2 border-2 border-stone-700" aria-label="3 by 3 Crafting Grid"></div>
+
+          <div class="flex flex-col items-center">
+            <div class="text-4xl sm:text-5xl font-bold text-stone-600 select-none rotate-90 md:rotate-0">&#10140;</div>
+            <span class="font-pixel text-[9px] text-stone-600 mt-1">RESULT</span>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <button id="craftOutputSlot" type="button" class="mc-slot w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center relative group cursor-pointer" title="Click to collect crafted item" data-sound="*levelup!*">
+              <div id="craftOutputVisual" class="flex items-center justify-center">
+                <span class="text-stone-600 font-pixel text-[10px]">EMPTY</span>
+              </div>
+              <span id="craftOutputCount" class="hidden absolute bottom-1 right-2 font-pixel text-xs text-white pixel-shadow">1</span>
+            </button>
+            <div id="craftOutputName" class="mt-2.5 font-pixel text-xs text-stone-800 text-center min-h-[1.5rem]">
+              Place items to craft
+            </div>
+            <button id="craftActionBtn" type="button" class="mt-2 mc-btn-green px-4 py-2 font-pixel text-[10px] disabled:opacity-50" disabled data-sound="*anvil clang*">
+              + Collect Item
+            </button>
+          </div>
+        </div>
+
+        <!-- Celebratory Craft Banner -->
+        <div id="craftSuccessBanner" class="hidden my-4 bg-mc-grass text-white border-2 border-stone-900 px-4 py-2.5 font-pixel text-xs text-center pixel-shadow">
+          &#10024; CRAFTED: <span id="craftedItemTitle" class="text-mc-gold">DIAMOND PICKAXE</span> (+2 XP)!
+        </div>
+
+        <!-- Persistent Crafted Inventory Panel -->
+        <div class="mt-5 bg-stone-800 border-4 border-stone-950 p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-pixel text-[10px] text-mc-emerald uppercase">Crafted Inventory (Syncs Tools to Enchanting Table)</span>
+            <span class="font-pixel text-[9px] text-stone-400">Persistent Session Storage</span>
+          </div>
+          <div id="craftedStackDrawer" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2 min-h-[3.5rem]">
+            <div class="col-span-full text-center text-stone-400 font-pixel text-[9px] py-3">
+              No items crafted yet. Craft tools, weapons, or gear above to store them here!
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotbar Materials -->
+        <div class="mt-6 pt-5 border-t-2 border-stone-400">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-pixel text-[10px] text-stone-700">Hotbar Materials (Click slot to place; click again or right-click to clear):</span>
+            <span id="activeBrushLabel" class="font-pixel text-[10px] bg-stone-800 text-mc-gold px-2.5 py-1">Active: Oak Planks</span>
+          </div>
+          <div id="materialHotbar" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-11 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. ENCHANTING TABLE SIMULATOR
+       ========================================================================= -->
+  <section id="enchanting-lab" class="bg-indigo-950 border-t-8 border-purple-950 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-pixel text-xs text-purple-300 uppercase tracking-widest block mb-2">Standard Galactic Runes &bull; Spend XP Levels</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">ENCHANTING TABLE</h2>
+        <p class="text-xl sm:text-2xl text-indigo-100 max-w-2xl mx-auto">
+          Select gear—including items from your Crafted Inventory—and spend XP levels on 3 rune tiers to unlock powerful enchantments.
+        </p>
+      </div>
+
+      <div class="mc-gui-panel p-5 sm:p-8 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b-2 border-stone-400 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">&#128214;</span>
+            <h3 class="font-pixel text-sm sm:text-base text-stone-800">Enchant</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-stone-900 border-2 border-mc-emerald px-3 py-1 font-pixel text-[10px] text-mc-emerald">
+              XP Available: <span id="enchantXpDisplay" class="text-white">30</span> LVL
+            </div>
+            <button id="rerollRunesBtn" type="button" class="mc-btn px-3 py-1.5 font-pixel text-[10px]" data-sound="*book flip*">
+              &#128260; Reroll Runes
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <span class="font-pixel text-[10px] text-stone-700 block mb-2">1. Select Gear (Default &amp; Crafted Inventory):</span>
+          <div id="enchantGearSelector" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-stone-700 p-4 sm:p-6 border-4 border-stone-950">
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-indigo-950/90 border-4 border-stone-900 p-5 text-center">
+            <div id="enchantItemPreview" class="w-20 h-20 mc-slot flex items-center justify-center mb-3"></div>
+            <div id="enchantItemName" class="font-pixel text-xs text-white mb-1">Diamond Sword</div>
+            <div id="enchantAppliedBadge" class="font-pixel text-[9px] text-purple-300 min-h-[2.2rem] flex items-center justify-center">
+              Unenchanted &bull; Choose a Rune Tier
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <span class="font-pixel text-[10px] text-amber-200 block mb-1">2. Select Standard Galactic Rune Tier:</span>
+            <div id="enchantTiersContainer" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. BREWING STAND LAB
+       ========================================================================= -->
+  <section id="brewing-lab" class="grass-border-top bg-mc-dirt py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-pixel text-xs text-amber-300 uppercase tracking-widest block mb-2">Awkward Potion Alchemy &bull; +3 XP Per Brew</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">BREWING STAND LAB</h2>
+        <p class="text-xl sm:text-2xl text-amber-100 max-w-2xl mx-auto">
+          Combine an Awkward Potion base with Nether and Overworld modifiers to distill survival potions and earn XP.
+        </p>
+      </div>
+
+      <div class="mc-gui-panel p-5 sm:p-8 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b-2 border-stone-400 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">&#9879;</span>
+            <h3 class="font-pixel text-sm sm:text-base text-stone-800">Brewing Stand</h3>
+          </div>
+          <div class="bg-stone-800 border-2 border-stone-950 px-3 py-1 font-pixel text-[10px] text-amber-300">
+            Base: Awkward Potion
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <span class="font-pixel text-[10px] text-stone-700 block mb-2">1. Select Modifier Ingredient:</span>
+          <div id="brewingIngredientsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2"></div>
+        </div>
+
+        <div class="bg-stone-800 border-4 border-stone-950 p-5 sm:p-6 flex flex-col items-center">
+          <div id="brewingTopSlot" class="mc-slot w-16 h-16 flex items-center justify-center mb-1.5"></div>
+          <span id="brewingReagentLabel" class="font-pixel text-[9px] text-amber-300 mb-3">Blaze Powder</span>
+
+          <div class="grid grid-cols-3 gap-4 sm:gap-8 mb-5">
+            <div class="mc-slot w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bottle-slot" title="Awkward Potion Base"></div>
+            <div class="mc-slot w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bottle-slot" title="Awkward Potion Base"></div>
+            <div class="mc-slot w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center bottle-slot" title="Awkward Potion Base"></div>
+          </div>
+
+          <button id="brewPotionBtn" type="button" class="mc-btn-green px-6 py-3 font-pixel text-xs mb-5" data-sound="*glug glug*">
+            &#128293; Brew Potions (+3 XP)
+          </button>
+
+          <div id="brewResultCard" class="w-full max-w-xl bg-stone-900 border-2 border-stone-700 p-4 text-center" title="Hover or click to inspect potion effect">
+            <div id="brewPotionTitle" class="font-pixel text-xs sm:text-sm text-mc-gold mb-1">Potion of Strength II</div>
+            <div id="brewPotionEffect" class="text-lg text-stone-300">+260% melee attack damage for 1:30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. ICONIC BIOMES SHOWCASE (CLEANLY CLOSED BEFORE MOB COMPENDIUM)
+       ========================================================================= -->
+  <section id="biomes-showcase" class="grass-border-top bg-mc-stone py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-pixel text-xs text-mc-grassLight uppercase tracking-widest block mb-2">World Exploration</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">ICONIC BIOMES</h2>
+        <p class="text-xl sm:text-2xl text-stone-100 max-w-2xl mx-auto">
+          Explore signature voxel palettes, block layers, and key survival resources across dimensions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Plains -->
+        <article class="bg-stone-900 border-4 border-stone-950 shadow-xl overflow-hidden flex flex-col">
+          <div class="h-24 bg-gradient-to-b from-sky-400 to-emerald-500 border-b-4 border-mc-grassDark relative flex items-end justify-between p-3">
+            <span class="font-pixel text-xs text-white pixel-shadow bg-stone-950/75 px-2.5 py-1">Plains</span>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="w-4 h-4 bg-mc-grassLight border border-stone-950"></span>
+              <span class="w-4 h-4 bg-mc-dirt border border-stone-950"></span>
+              <span class="w-4 h-4 bg-yellow-300 border border-stone-950"></span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-stone-300 text-lg mb-3">Open grassy meadows with oak trees, wildflowers, horses, and NPC villages.</p>
+              <div class="font-pixel text-[9px] text-mc-grassLight mb-1">RESOURCES</div>
+              <p class="text-stone-200 text-base">Oak Wood, Wheat, Villages, Wool</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-800 font-pixel text-[9px] text-stone-400">OVERWORLD &bull; TEMPERATE</div>
+          </div>
+        </article>
+
+        <!-- Deep Dark -->
+        <article class="bg-stone-900 border-4 border-stone-950 shadow-xl overflow-hidden flex flex-col">
+          <div class="h-24 bg-gradient-to-b from-slate-950 to-cyan-950 border-b-4 border-cyan-700 relative flex items-end justify-between p-3">
+            <span class="font-pixel text-xs text-cyan-300 pixel-shadow bg-stone-950/80 px-2.5 py-1">Deep Dark</span>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="w-4 h-4 bg-slate-900 border border-cyan-500"></span>
+              <span class="w-4 h-4 bg-cyan-500 border border-stone-950"></span>
+              <span class="w-4 h-4 bg-stone-800 border border-stone-950"></span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-stone-300 text-lg mb-3">Silent deepslate caverns covered in sculk blocks and Ancient City ruins.</p>
+              <div class="font-pixel text-[9px] text-cyan-400 mb-1">RESOURCES</div>
+              <p class="text-stone-200 text-base">Sculk, Echo Shards, Swift Sneak</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-800 font-pixel text-[9px] text-stone-400">UNDERGROUND &bull; SILENT</div>
+          </div>
+        </article>
+
+        <!-- Nether Wastes -->
+        <article class="bg-stone-900 border-4 border-stone-950 shadow-xl overflow-hidden flex flex-col">
+          <div class="h-24 bg-gradient-to-b from-red-950 via-red-800 to-orange-700 border-b-4 border-orange-950 relative flex items-end justify-between p-3">
+            <span class="font-pixel text-xs text-amber-300 pixel-shadow bg-stone-950/75 px-2.5 py-1">Nether Wastes</span>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="w-4 h-4 bg-red-900 border border-stone-950"></span>
+              <span class="w-4 h-4 bg-orange-500 border border-stone-950"></span>
+              <span class="w-4 h-4 bg-amber-200 border border-stone-950"></span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-stone-300 text-lg mb-3">Crimson netherrack badlands with lava seas, quartz veins, and fortresses.</p>
+              <div class="font-pixel text-[9px] text-amber-400 mb-1">RESOURCES</div>
+              <p class="text-stone-200 text-base">Nether Quartz, Glowstone, Blaze Rods</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-800 font-pixel text-[9px] text-stone-400">THE NETHER &bull; VOLCANIC</div>
+          </div>
+        </article>
+
+        <!-- Cherry Grove -->
+        <article class="bg-stone-900 border-4 border-stone-950 shadow-xl overflow-hidden flex flex-col">
+          <div class="h-24 bg-gradient-to-b from-sky-300 via-pink-300 to-pink-500 border-b-4 border-pink-800 relative flex items-end justify-between p-3">
+            <span class="font-pixel text-xs text-white pixel-shadow bg-stone-950/75 px-2.5 py-1">Cherry Grove</span>
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="w-4 h-4 bg-pink-300 border border-stone-950"></span>
+              <span class="w-4 h-4 bg-pink-500 border border-stone-950"></span>
+              <span class="w-4 h-4 bg-mc-grass border border-stone-950"></span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-stone-300 text-lg mb-3">High mountain basins blanketed in pink cherry blossom petals and bees.</p>
+              <div class="font-pixel text-[9px] text-pink-300 mb-1">RESOURCES</div>
+              <p class="text-stone-200 text-base">Cherry Wood, Pink Petals, Bee Nests</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-800 font-pixel text-[9px] text-stone-400">OVERWORLD &bull; MOUNTAIN</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. 12-MOB BESTIARY
+       ========================================================================= -->
+  <section id="mob-compendium" class="bg-mc-deepslate border-t-8 border-stone-950 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-pixel text-xs text-mc-diamond uppercase tracking-widest block mb-2">12 Creatures &amp; Bosses</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">MOB BESTIARY</h2>
+        <p class="text-xl sm:text-2xl text-stone-300 max-w-2xl mx-auto">
+          Filter all 12 mobs by behavior class to view pixel faces, heart counts, biomes, drops, and survival tips.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <button type="button" class="mob-filter-btn mc-btn-green px-4 py-2.5 font-pixel text-xs" data-filter="all" data-sound="*click*">All Mobs (12)</button>
+        <button type="button" class="mob-filter-btn mc-btn px-4 py-2.5 font-pixel text-xs" data-filter="Hostile" data-sound="*click*">Hostile</button>
+        <button type="button" class="mob-filter-btn mc-btn px-4 py-2.5 font-pixel text-xs" data-filter="Neutral" data-sound="*click*">Neutral</button>
+        <button type="button" class="mob-filter-btn mc-btn px-4 py-2.5 font-pixel text-xs" data-filter="Passive" data-sound="*click*">Passive</button>
+        <button type="button" class="mob-filter-btn mc-btn px-4 py-2.5 font-pixel text-xs" data-filter="Boss" data-sound="*click*">Boss</button>
+      </div>
+
+      <div id="mobCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. SURVIVAL KNOWLEDGE QUIZ (6 QUESTIONS, +5 XP EACH)
+       ========================================================================= -->
+  <section id="survival-quiz" class="bg-stone-900 border-t-8 border-stone-950 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-pixel text-xs text-mc-emerald uppercase tracking-widest block mb-2">6 Survival Questions &bull; +5 XP Per Right Answer</span>
+        <h2 class="font-pixel text-xl sm:text-3xl text-white pixel-shadow mb-3">SURVIVAL KNOWLEDGE QUIZ</h2>
+        <p class="text-xl sm:text-2xl text-stone-300 max-w-2xl mx-auto">
+          Test your Minecraft survival mastery and earn +5 XP for every correct answer.
+        </p>
+      </div>
+
+      <div class="mc-gui-panel p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 border-b-2 border-stone-400 pb-3">
+          <span id="quizProgressLabel" class="font-pixel text-xs text-stone-800">Question 1 of 6</span>
+          <span class="font-pixel text-xs text-emerald-800">Score: <span id="quizScoreLabel">0</span> / 6</span>
+        </div>
+
+        <h3 id="quizQuestionText" class="font-pixel text-sm sm:text-base text-stone-900 leading-relaxed mb-6">
+          Loading question...
+        </h3>
+
+        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+        <div id="quizFeedbackBox" class="hidden p-4 border-2 border-stone-900 font-pixel text-[10px] sm:text-xs mb-4"></div>
+
+        <div class="flex justify-end">
+          <button id="nextQuizBtn" type="button" class="hidden mc-btn-green px-5 py-3 font-pixel text-xs" data-sound="*click*">
+            Next Question &#10140;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       9. FOOTER
+       ========================================================================= -->
+  <footer class="bg-stone-950 border-t-4 border-stone-800 py-10 px-4 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="font-pixel text-xs sm:text-sm text-white mb-3">
+        CRAFT<span class="text-mc-grassLight">REALM</span> &bull; MINECRAFT FAN &amp; SURVIVAL GUIDE
+      </p>
+      <p class="text-stone-400 text-base mb-4">
+        Independent fan-made survival reference. Not an official Minecraft product or affiliated with Mojang or Microsoft.
+      </p>
+      <div class="flex flex-wrap justify-center gap-5">
+        <a href="#crafting-guide" class="text-mc-gold hover:underline font-pixel text-[10px]">Crafting</a>
+        <a href="#enchanting-lab" class="text-purple-400 hover:underline font-pixel text-[10px]">Enchants</a>
+        <a href="#brewing-lab" class="text-amber-400 hover:underline font-pixel text-[10px]">Brewing</a>
+        <a href="#mob-compendium" class="text-mc-diamond hover:underline font-pixel text-[10px]">Mobs</a>
+        <a href="#biomes-showcase" class="text-mc-grassLight hover:underline font-pixel text-[10px]">Biomes</a>
+        <a href="#survival-quiz" class="text-mc-emerald hover:underline font-pixel text-[10px]">Quiz</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       10. APPLICATION SCRIPT
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -----------------------------------------------------------------------
+      // XP STATE, SOUND POPS, MOBILE MENU & ATMOSPHERE SWITCHER
+      // -----------------------------------------------------------------------
+      let playerXpLevel = 30;
+      let xpBarProgress = 60;
+
+      const globalXpLevelEl = document.getElementById('globalXpLevel');
+      const xpProgressPctEl = document.getElementById('xpProgressPct');
+      const xpProgressBarEl = document.getElementById('xpProgressBar');
+      const enchantXpDisplayEl = document.getElementById('enchantXpDisplay');
+
+      function syncXpUi() {
+        if (globalXpLevelEl) globalXpLevelEl.textContent = playerXpLevel;
+        if (enchantXpDisplayEl) enchantXpDisplayEl.textContent = playerXpLevel;
+        if (xpProgressPctEl) xpProgressPctEl.textContent = xpBarProgress;
+        if (xpProgressBarEl) xpProgressBarEl.style.width = `${xpBarProgress}%`;
+      }
+
+      function gainXp(amount) {
+        const totalUnits = playerXpLevel * 10 + Math.round(xpBarProgress / 10) + amount * 2;
+        const clamped = Math.max(0, totalUnits);
+        playerXpLevel = Math.floor(clamped / 10);
+        xpBarProgress = (clamped % 10) * 10;
+        syncXpUi();
+        renderEnchantingWorkspace();
+      }
+
+      function spendXpLevels(levels) {
+        if (playerXpLevel < levels) return false;
+        playerXpLevel -= levels;
+        syncXpUi();
+        renderEnchantingWorkspace();
+        return true;
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-sound]');
+        if (!trigger) return;
+        const pop = document.createElement('span');
+        pop.className = 'sound-toast';
+        pop.textContent = trigger.getAttribute('data-sound');
+        pop.style.left = `${e.clientX}px`;
+        pop.style.top = `${e.clientY}px`;
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 750);
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      const heroSection = document.getElementById('home');
+      const heroClouds = document.getElementById('heroClouds');
+      const heroStars = document.getElementById('heroStars');
+      const heroEmbers = document.getElementById('heroEmbers');
+      const heroAtmosphereTag = document.getElementById('heroAtmosphereTag');
+      const atmoBtns = document.querySelectorAll('.atmo-btn');
+
+      atmoBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-atmo');
+          atmoBtns.forEach((b) => {
+            b.classList.remove('bg-sky-600', 'bg-indigo-700', 'bg-red-700', 'text-white');
+            b.classList.add('text-stone-400');
+          });
+          btn.classList.remove('text-stone-400');
+          btn.classList.add('text-white');
+
+          heroSection.classList.remove(
+            'from-sky-500', 'via-sky-700', 'to-stone-900',
+            'from-slate-950', 'via-indigo-950', 'to-stone-950',
+            'from-red-950', 'via-rose-900', 'to-orange-950'
+          );
+
+          heroClouds.classList.add('hidden');
+          heroStars.classList.add('hidden');
+          heroEmbers.classList.add('hidden');
+
+          if (mode === 'day') {
+            btn.classList.add('bg-sky-600');
+            heroSection.classList.add('from-sky-500', 'via-sky-700', 'to-stone-900');
+            heroClouds.classList.remove('hidden');
+            heroAtmosphereTag.textContent = 'Overworld Daylight • Interactive Survival Guide';
+          } else if (mode === 'night') {
+            btn.classList.add('bg-indigo-700');
+            heroSection.classList.add('from-slate-950', 'via-indigo-950', 'to-stone-950');
+            heroStars.classList.remove('hidden');
+            heroAtmosphereTag.textContent = 'Overworld Midnight • Stars & Night Spawns';
+          } else if (mode === 'nether') {
+            btn.classList.add('bg-red-700');
+            heroSection.classList.add('from-red-950', 'via-rose-900', 'to-orange-950');
+            heroEmbers.classList.remove('hidden');
+            heroAtmosphereTag.textContent = 'The Nether • Glowing Embers & Fortresses';
+          }
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // CRAFTING TABLE SIMULATOR (11+ HOTBAR MATERIALS, 14 RECIPES, INVENTORY)
+      // -----------------------------------------------------------------------
+      const MATERIALS = {
+        plank: {
+          id: 'plank',
+          name: 'Oak Planks',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect width="16" height="16" fill="#9c7f4e"/><rect x="0" y="3" width="16" height="1" fill="#6b532d"/><rect x="0" y="8" width="16" height="1" fill="#6b532d"/><rect x="0" y="13" width="16" height="1" fill="#6b532d"/><rect x="7" y="0" width="1" height="3" fill="#6b532d"/><rect x="3" y="4" width="1" height="4" fill="#6b532d"/></svg>',
+        },
+        stick: {
+          id: 'stick',
+          name: 'Stick',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="11,2 14,2 14,5 5,14 2,14 2,11" fill="#6b532d"/><polygon points="11,3 13,3 13,5 5,13 3,13 3,11" fill="#9c7f4e"/></svg>',
+        },
+        cobble: {
+          id: 'cobble',
+          name: 'Cobblestone',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect width="16" height="16" fill="#636363"/><rect x="1" y="1" width="6" height="5" fill="#828282"/><rect x="8" y="2" width="6" height="4" fill="#757575"/><rect x="2" y="8" width="7" height="5" fill="#787878"/><rect x="10" y="7" width="4" height="6" fill="#878787"/></svg>',
+        },
+        iron: {
+          id: 'iron',
+          name: 'Iron Ingot',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="4,4 12,4 14,11 2,11" fill="#a8a8a8"/><polygon points="5,5 11,5 12,8 4,8" fill="#ffffff"/><rect x="2" y="11" width="12" height="2" fill="#6e6e6e"/></svg>',
+        },
+        gold: {
+          id: 'gold',
+          name: 'Gold Ingot',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="4,4 12,4 14,11 2,11" fill="#eab308"/><polygon points="5,5 11,5 12,8 4,8" fill="#fef08a"/><rect x="2" y="11" width="12" height="2" fill="#a16207"/></svg>',
+        },
+        diamond: {
+          id: 'diamond',
+          name: 'Diamond',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="5,2 11,2 14,6 8,14 2,6" fill="#2ccdb1"/><polygon points="5,3 11,3 12,6 8,12 4,6" fill="#5efce2"/><polygon points="6,4 9,4 8,7 5,6" fill="#ffffff"/></svg>',
+        },
+        coal: {
+          id: 'coal',
+          name: 'Coal',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="5,2 11,2 14,6 13,12 8,14 3,12 2,6" fill="#1c1c1c"/><polygon points="5,4 9,4 11,7 7,10 4,8" fill="#363636"/></svg>',
+        },
+        redstone: {
+          id: 'redstone',
+          name: 'Redstone Dust',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><circle cx="8" cy="9" r="5" fill="#990000"/><circle cx="7" cy="8" r="4" fill="#ff1e1e"/><rect x="6" y="5" width="2" height="2" fill="#ff9e9e"/></svg>',
+        },
+        string: {
+          id: 'string',
+          name: 'String',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><path d="M4,3 C12,3 4,8 12,8 C4,8 12,13 4,13" stroke="#f5f5f4" stroke-width="2" fill="none"/></svg>',
+        },
+        obsidian: {
+          id: 'obsidian',
+          name: 'Obsidian',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect width="16" height="16" fill="#1e1035"/><rect x="2" y="2" width="4" height="4" fill="#3b1e66"/><rect x="9" y="5" width="5" height="3" fill="#4c2882"/><rect x="3" y="10" width="6" height="4" fill="#2e1652"/></svg>',
+        },
+        book: {
+          id: 'book',
+          name: 'Book',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect x="3" y="2" width="10" height="12" fill="#7c2d12"/><rect x="4" y="3" width="8" height="10" fill="#fef3c7"/><rect x="3" y="2" width="2" height="12" fill="#451a03"/></svg>',
+        },
+        apple: {
+          id: 'apple',
+          name: 'Apple',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect x="7" y="2" width="2" height="2" fill="#6b532d"/><rect x="4" y="4" width="8" height="9" fill="#dc2626"/><rect x="5" y="5" width="2" height="2" fill="#fca5a5"/></svg>',
+        },
+      };
+
+      const RECIPES = [
+        {
+          id: 'diamond_pickaxe',
+          name: 'Diamond Pickaxe',
+          enchantType: 'tool',
+          count: 1,
+          pattern: ['diamond', 'diamond', 'diamond', null, 'stick', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M3,3 H13 V5 H11 V4 H5 V5 H3 Z" fill="#33ebcb"/><rect x="7" y="4" width="2" height="10" fill="#866043"/><rect x="4" y="2" width="8" height="2" fill="#82fff0"/></svg>',
+        },
+        {
+          id: 'diamond_sword',
+          name: 'Diamond Sword',
+          enchantType: 'weapon',
+          count: 1,
+          pattern: [null, 'diamond', null, null, 'diamond', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><polygon points="11,1 15,1 15,5 7,13 3,9" fill="#33ebcb"/><polygon points="12,2 14,2 14,4 7,11 5,9" fill="#99fff2"/><rect x="1" y="12" width="3" height="3" fill="#866043"/></svg>',
+        },
+        {
+          id: 'diamond_axe',
+          name: 'Diamond Axe',
+          enchantType: 'tool',
+          count: 1,
+          pattern: ['diamond', 'diamond', null, 'diamond', 'stick', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><polygon points="4,2 10,2 10,8 4,7" fill="#33ebcb"/><rect x="7" y="4" width="2" height="10" fill="#866043"/></svg>',
+        },
+        {
+          id: 'iron_pickaxe',
+          name: 'Iron Pickaxe',
+          enchantType: 'tool',
+          count: 1,
+          pattern: ['iron', 'iron', 'iron', null, 'stick', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M3,3 H13 V5 H11 V4 H5 V5 H3 Z" fill="#b8b8b8"/><rect x="7" y="4" width="2" height="10" fill="#866043"/><rect x="4" y="2" width="8" height="2" fill="#ffffff"/></svg>',
+        },
+        {
+          id: 'torch',
+          name: 'Torch',
+          count: 4,
+          pattern: [null, null, null, null, 'coal', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="7" y="6" width="2" height="8" fill="#866043"/><rect x="6" y="2" width="4" height="4" fill="#ff9900"/><rect x="7" y="3" width="2" height="2" fill="#ffff66"/></svg>',
+        },
+        {
+          id: 'furnace',
+          name: 'Furnace',
+          count: 1,
+          pattern: ['cobble', 'cobble', 'cobble', 'cobble', null, 'cobble', 'cobble', 'cobble', 'cobble'],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="2" y="2" width="12" height="12" fill="#757575"/><rect x="4" y="4" width="8" height="3" fill="#2b2b2b"/><rect x="4" y="9" width="8" height="4" fill="#1e1e1e"/><rect x="5" y="10" width="6" height="2" fill="#ff6a00"/></svg>',
+        },
+        {
+          id: 'chest',
+          name: 'Chest',
+          count: 1,
+          pattern: ['plank', 'plank', 'plank', 'plank', null, 'plank', 'plank', 'plank', 'plank'],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="2" y="3" width="12" height="10" fill="#9c7f4e" stroke="#3b2810" stroke-width="1"/><line x1="2" y1="7" x2="14" y2="7" stroke="#3b2810" stroke-width="1"/><rect x="7" y="6" width="2" height="3" fill="#d4d4d4"/></svg>',
+        },
+        {
+          id: 'redstone_torch',
+          name: 'Redstone Torch',
+          count: 1,
+          pattern: [null, null, null, null, 'redstone', null, null, 'stick', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="7" y="6" width="2" height="8" fill="#866043"/><rect x="6" y="2" width="4" height="4" fill="#ff1e1e"/><rect x="7" y="3" width="2" height="2" fill="#ff9e9e"/></svg>',
+        },
+        {
+          id: 'crafting_table',
+          name: 'Crafting Table',
+          count: 1,
+          pattern: ['plank', 'plank', null, 'plank', 'plank', null, null, null, null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="2" y="2" width="12" height="12" fill="#866043"/><rect x="2" y="2" width="12" height="4" fill="#b8844c"/><rect x="4" y="3" width="8" height="2" fill="#4f351e"/></svg>',
+        },
+        {
+          id: 'golden_apple',
+          name: 'Golden Apple',
+          count: 1,
+          pattern: ['gold', 'gold', 'gold', 'gold', 'apple', 'gold', 'gold', 'gold', 'gold'],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="7" y="2" width="2" height="2" fill="#6b532d"/><rect x="4" y="4" width="8" height="9" fill="#facc15"/><rect x="5" y="5" width="2" height="2" fill="#fef9c3"/></svg>',
+        },
+        {
+          id: 'enchanting_table',
+          name: 'Enchanting Table',
+          count: 1,
+          pattern: [null, 'book', null, 'diamond', 'obsidian', 'diamond', 'obsidian', 'obsidian', 'obsidian'],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="2" y="7" width="12" height="7" fill="#1e1035"/><rect x="2" y="6" width="12" height="2" fill="#dc2626"/><rect x="5" y="3" width="6" height="3" fill="#fef08a"/></svg>',
+        },
+        {
+          id: 'bow',
+          name: 'Bow',
+          enchantType: 'bow',
+          count: 1,
+          pattern: [null, 'stick', 'string', 'stick', null, 'string', null, 'stick', 'string'],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M4,2 Q13,8 4,14" stroke="#866043" stroke-width="2" fill="none"/><line x1="4" y1="2" x2="4" y2="14" stroke="#f5f5f4" stroke-width="1"/></svg>',
+        },
+        {
+          id: 'shield',
+          name: 'Shield',
+          enchantType: 'armor',
+          count: 1,
+          pattern: ['plank', 'iron', 'plank', 'plank', 'plank', 'plank', null, 'plank', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><rect x="3" y="2" width="10" height="11" fill="#9c7f4e" stroke="#a8a8a8" stroke-width="1.5"/></svg>',
+        },
+        {
+          id: 'clock',
+          name: 'Clock',
+          count: 1,
+          pattern: [null, 'gold', null, 'gold', 'redstone', 'gold', null, 'gold', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><circle cx="8" cy="8" r="6" fill="#facc15" stroke="#854d0e" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="#1e3a8a"/></svg>',
+        },
+        {
+          id: 'compass',
+          name: 'Compass',
+          count: 1,
+          pattern: [null, 'iron', null, 'iron', 'redstone', 'iron', null, 'iron', null],
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><circle cx="8" cy="8" r="6" fill="#d4d4d4" stroke="#525252" stroke-width="1.5"/><line x1="8" y1="4" x2="8" y2="8" stroke="#ef4444" stroke-width="2"/></svg>',
+        },
+      ];
+
+      let selectedMaterial = 'plank';
+      let gridState = Array(9).fill(null);
+      let currentMatchedRecipe = null;
+      const craftedInventory = {}; // { [recipeId]: { recipe, count } }
+
+      const craftingGridEl = document.getElementById('craftingGrid');
+      const materialHotbarEl = document.getElementById('materialHotbar');
+      const activeBrushLabel = document.getElementById('activeBrushLabel');
+      const craftOutputVisual = document.getElementById('craftOutputVisual');
+      const craftOutputCount = document.getElementById('craftOutputCount');
+      const craftOutputName = document.getElementById('craftOutputName');
+      const craftOutputSlot = document.getElementById('craftOutputSlot');
+      const craftActionBtn = document.getElementById('craftActionBtn');
+      const craftSuccessBanner = document.getElementById('craftSuccessBanner');
+      const craftedItemTitle = document.getElementById('craftedItemTitle');
+      const craftedInventoryCountEl = document.getElementById('craftedInventoryCount');
+      const craftedStackDrawer = document.getElementById('craftedStackDrawer');
+      const recipeBookToggle = document.getElementById('recipeBookToggle');
+      const recipeBookDrawer = document.getElementById('recipeBookDrawer');
+      const recipePresetsContainer = document.getElementById('recipePresetsContainer');
+      const clearGridBtn = document.getElementById('clearGridBtn');
+
+      function renderHotbar() {
+        materialHotbarEl.innerHTML = '';
+        Object.values(MATERIALS).forEach((mat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `mc-slot p-1.5 flex flex-col items-center justify-center cursor-pointer ${selectedMaterial === mat.id ? 'selected-slot' : ''}`;
+          btn.setAttribute('data-sound', '*pop*');
+          btn.innerHTML = `${mat.svg}<span class="font-pixel text-[7px] text-stone-900 mt-1 text-center leading-tight">${mat.name}</span>`;
+          btn.addEventListener('click', () => {
+            selectedMaterial = mat.id;
+            activeBrushLabel.textContent = `Active: ${mat.name}`;
+            renderHotbar();
+          });
+          materialHotbarEl.appendChild(btn);
+        });
+      }
+
+      function renderCraftingGrid() {
+        craftingGridEl.innerHTML = '';
+        gridState.forEach((cellMatId, idx) => {
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'mc-slot w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center cursor-pointer';
+          slot.setAttribute('aria-label', `Crafting slot ${idx + 1}`);
+          slot.setAttribute('data-sound', cellMatId ? '*pop*' : '*place*');
+          if (cellMatId && MATERIALS[cellMatId]) {
+            slot.innerHTML = MATERIALS[cellMatId].svg;
+          }
+          slot.addEventListener('click', () => {
+            gridState[idx] = gridState[idx] === selectedMaterial ? null : selectedMaterial;
+            renderCraftingGrid();
+            evaluateRecipe();
+          });
+          slot.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            gridState[idx] = null;
+            renderCraftingGrid();
+            evaluateRecipe();
+          });
+          craftingGridEl.appendChild(slot);
+        });
+      }
+
+      function evaluateRecipe() {
+        currentMatchedRecipe = RECIPES.find((r) => r.pattern.every((req, idx) => req === gridState[idx])) || null;
+        if (currentMatchedRecipe) {
+          craftOutputVisual.innerHTML = currentMatchedRecipe.svg;
+          craftOutputName.textContent = currentMatchedRecipe.name;
+          craftOutputName.classList.add('text-emerald-800');
+          craftActionBtn.disabled = false;
+          if (currentMatchedRecipe.count > 1) {
+            craftOutputCount.textContent = currentMatchedRecipe.count;
+            craftOutputCount.classList.remove('hidden');
+          } else {
+            craftOutputCount.classList.add('hidden');
+          }
+        } else {
+          craftOutputVisual.innerHTML = '<span class="text-stone-600 font-pixel text-[10px]">EMPTY</span>';
+          craftOutputName.textContent = 'Place items to craft';
+          craftOutputName.classList.remove('text-emerald-800');
+          craftOutputCount.classList.add('hidden');
+          craftActionBtn.disabled = true;
+        }
+      }
+
+      function renderCraftedInventory() {
+        const items = Object.values(craftedInventory);
+        const total = items.reduce((sum, entry) => sum + entry.count, 0);
+        craftedInventoryCountEl.textContent = total;
+        if (items.length === 0) return;
+
+        craftedStackDrawer.innerHTML = '';
+        items.forEach((entry) => {
+          const slot = document.createElement('div');
+          slot.className = 'mc-slot p-2 flex flex-col items-center justify-center relative';
+          slot.innerHTML = `
+            <div class="scale-75 -my-1">${entry.recipe.svg}</div>
+            <span class="font-pixel text-[7px] text-stone-900 text-center leading-tight mt-1">${entry.recipe.name}</span>
+            <span class="absolute top-1 right-1.5 font-pixel text-[9px] text-white pixel-shadow">x${entry.count}</span>
+          `;
+          craftedStackDrawer.appendChild(slot);
+        });
+      }
+
+      function collectCraftedItem() {
+        if (!currentMatchedRecipe) return;
+        const qty = currentMatchedRecipe.count || 1;
+        if (!craftedInventory[currentMatchedRecipe.id]) {
+          craftedInventory[currentMatchedRecipe.id] = { recipe: currentMatchedRecipe, count: 0 };
+        }
+        craftedInventory[currentMatchedRecipe.id].count += qty;
+
+        renderCraftedInventory();
+        renderEnchantGearSelector();
+        gainXp(2);
+
+        craftedItemTitle.textContent = `${currentMatchedRecipe.name.toUpperCase()} (x${qty})`;
+        craftSuccessBanner.classList.remove('hidden');
+        gridState = Array(9).fill(null);
+        renderCraftingGrid();
+        evaluateRecipe();
+
+        setTimeout(() => {
+          craftSuccessBanner.classList.add('hidden');
+        }, 2800);
+      }
+
+      craftOutputSlot.addEventListener('click', collectCraftedItem);
+      craftActionBtn.addEventListener('click', collectCraftedItem);
+
+      clearGridBtn.addEventListener('click', () => {
+        gridState = Array(9).fill(null);
+        renderCraftingGrid();
+        evaluateRecipe();
+      });
+
+      recipeBookToggle.addEventListener('click', () => {
+        recipeBookDrawer.classList.toggle('hidden');
+      });
+
+      RECIPES.forEach((recipe) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bg-stone-700 hover:bg-stone-600 border-2 border-stone-950 p-1.5 flex flex-col items-center text-center transition';
+        btn.setAttribute('data-sound', '*page turn*');
+        btn.innerHTML = `<div class="scale-75 -my-2">${recipe.svg}</div><span class="font-pixel text-[7px] text-white mt-1 leading-tight">${recipe.name}${recipe.count > 1 ? ` (x${recipe.count})` : ''}</span>`;
+        btn.addEventListener('click', () => {
+          gridState = [...recipe.pattern];
+          renderCraftingGrid();
+          evaluateRecipe();
+        });
+        recipePresetsContainer.appendChild(btn);
+      });
+
+      renderHotbar();
+      renderCraftingGrid();
+      evaluateRecipe();
+
+      // -----------------------------------------------------------------------
+      // ENCHANTING TABLE SIMULATOR
+      // -----------------------------------------------------------------------
+      const BASE_GEAR = [
+        {
+          id: 'base_sword',
+          name: 'Diamond Sword',
+          type: 'weapon',
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><polygon points="11,1 15,1 15,5 7,13 3,9" fill="#33ebcb"/><polygon points="12,2 14,2 14,4 7,11 5,9" fill="#99fff2"/><rect x="1" y="12" width="3" height="3" fill="#866043"/></svg>',
+        },
+        {
+          id: 'base_pickaxe',
+          name: 'Diamond Pickaxe',
+          type: 'tool',
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M3,3 H13 V5 H11 V4 H5 V5 H3 Z" fill="#33ebcb"/><rect x="7" y="4" width="2" height="10" fill="#866043"/><rect x="4" y="2" width="8" height="2" fill="#82fff0"/></svg>',
+        },
+        {
+          id: 'base_bow',
+          name: 'Bow',
+          type: 'bow',
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M4,2 Q13,8 4,14" stroke="#866043" stroke-width="2" fill="none"/><line x1="4" y1="2" x2="4" y2="14" stroke="#f5f5f4" stroke-width="1"/></svg>',
+        },
+        {
+          id: 'base_armor',
+          name: 'Diamond Armor',
+          type: 'armor',
+          svg: '<svg viewBox="0 0 16 16" class="w-12 h-12"><path d="M2,3 H6 L8,5 L10,3 H14 V7 H12 V14 H4 V7 H2 Z" fill="#33ebcb"/><rect x="5" y="6" width="6" height="6" fill="#82fff0"/></svg>',
+        },
+      ];
+
+      const RUNE_POOLS = {
+        weapon: [
+          { cost: 1, runes: 'ᓵꖎᔑ⚍ᓭᒷ ᓭ⍑ᔑ∷!¡', enchant: 'Sharpness II + Unbreaking III' },
+          { cost: 2, runes: '⎓╎∷ᒷ ᔑᓭ!¡ᒷᓵℸ', enchant: 'Sharpness IV + Unbreaking III' },
+          { cost: 3, runes: 'ᒲᒷリ↸╎リ⊣ ᓭ⍑ᔑ∷!¡', enchant: 'Sharpness V + Mending + Unbreaking III' },
+        ],
+        tool: [
+          { cost: 1, runes: 'ᒷ⎓⎓╎ᓵ╎ᒷリᓵ||', enchant: 'Efficiency III + Unbreaking III' },
+          { cost: 2, runes: '⎓𝙹∷ℸ⚍リᒷ ╎╎', enchant: 'Fortune II + Efficiency IV + Unbreaking III' },
+          { cost: 3, runes: '⎓𝙹∷ℸ⚍リᒷ ᒲᒷリ↸', enchant: 'Fortune III + Mending + Unbreaking III' },
+        ],
+        bow: [
+          { cost: 1, runes: '!¡𝙹∴ᒷ∷ ╎╎', enchant: 'Power II + Unbreaking III' },
+          { cost: 2, runes: '!¡𝙹∴ᒷ∷ ╎⍊ ⎓ꖎᔑᒲᒷ', enchant: 'Power IV + Flame + Unbreaking III' },
+          { cost: 3, runes: 'ᒲᒷリ↸╎リ⊣ !¡𝙹∴', enchant: 'Power IV + Mending + Unbreaking III' },
+        ],
+        armor: [
+          { cost: 1, runes: '!¡∷𝙹ℸᒷᓵℸ╎𝙹リ', enchant: 'Protection II + Unbreaking III' },
+          { cost: 2, runes: '!¡∷𝙹ℸᒷᓵℸ╎𝙹リ ╎╎╎', enchant: 'Protection III + Unbreaking III' },
+          { cost: 3, runes: 'ᒲᒷリ↸╎リ⊣ !¡∷𝙹', enchant: 'Protection IV + Mending + Unbreaking III' },
+        ],
+      };
+
+      let selectedGearId = 'base_sword';
+      const appliedEnchants = {}; // { [gearId]: enchantString }
+
+      const enchantGearSelector = document.getElementById('enchantGearSelector');
+      const enchantItemPreview = document.getElementById('enchantItemPreview');
+      const enchantItemName = document.getElementById('enchantItemName');
+      const enchantAppliedBadge = document.getElementById('enchantAppliedBadge');
+      const enchantTiersContainer = document.getElementById('enchantTiersContainer');
+      const rerollRunesBtn = document.getElementById('rerollRunesBtn');
+
+      function getAllEnchantableGear() {
+        const list = [...BASE_GEAR];
+        Object.values(craftedInventory).forEach((entry) => {
+          if (entry.recipe.enchantType) {
+            list.push({
+              id: `crafted_${entry.recipe.id}`,
+              name: `${entry.recipe.name} (Crafted)`,
+              type: entry.recipe.enchantType,
+              svg: entry.recipe.svg,
+            });
+          }
+        });
+        return list;
+      }
+
+      function renderEnchantGearSelector() {
+        const gearList = getAllEnchantableGear();
+        enchantGearSelector.innerHTML = '';
+        gearList.forEach((item) => {
+          const active = item.id === selectedGearId;
+          const enchanted = Boolean(appliedEnchants[item.id]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `mc-slot p-2 flex flex-col items-center justify-center cursor-pointer ${active ? 'selected-slot' : ''}`;
+          btn.setAttribute('data-sound', '*pop*');
+          btn.innerHTML = `<div class="scale-75 -my-1 ${enchanted ? 'enchanted-glint' : ''}">${item.svg}</div><span class="font-pixel text-[7px] text-stone-900 mt-1 text-center leading-tight">${item.name}</span>`;
+          btn.addEventListener('click', () => {
+            selectedGearId = item.id;
+            renderEnchantGearSelector();
+            renderEnchantingWorkspace();
+          });
+          enchantGearSelector.appendChild(btn);
+        });
+      }
+
+      function renderEnchantingWorkspace() {
+        const gearList = getAllEnchantableGear();
+        const current = gearList.find((g) => g.id === selectedGearId) || gearList[0];
+        selectedGearId = current.id;
+        const currentEnch = appliedEnchants[current.id];
+
+        enchantItemPreview.innerHTML = `<div class="${currentEnch ? 'enchanted-glint' : ''}">${current.svg}</div>`;
+        enchantItemName.textContent = current.name;
+        enchantAppliedBadge.innerHTML = currentEnch
+          ? `<span class="text-purple-300">&#10024; ${currentEnch}</span>`
+          : 'Unenchanted &bull; Pick a Rune Tier';
+
+        const tiers = RUNE_POOLS[current.type] || RUNE_POOLS.weapon;
+        enchantTiersContainer.innerHTML = '';
+
+        tiers.forEach((tier) => {
+          const canAfford = playerXpLevel >= tier.cost;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !canAfford;
+          btn.className = `w-full text-left p-3 border-2 border-stone-950 flex items-center justify-between gap-3 transition ${
+            canAfford
+              ? 'bg-indigo-900/90 hover:bg-purple-800 text-amber-100 cursor-pointer'
+              : 'bg-stone-800/70 text-stone-500 cursor-not-allowed'
+          }`;
+          btn.setAttribute('data-sound', '*enchant!*');
+          btn.innerHTML = `
+            <div>
+              <div class="font-pixel text-[10px] text-amber-300 tracking-widest mb-1">${tier.runes}</div>
+              <div class="font-pixel text-[9px] text-purple-200">${tier.enchant}</div>
+            </div>
+            <span class="shrink-0 bg-stone-950 border border-mc-emerald px-2.5 py-1.5 font-pixel text-[10px] text-mc-emerald">
+              ${tier.cost} LVL
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            if (!spendXpLevels(tier.cost)) return;
+            appliedEnchants[current.id] = tier.enchant;
+            renderEnchantGearSelector();
+            renderEnchantingWorkspace();
+          });
+          enchantTiersContainer.appendChild(btn);
+        });
+      }
+
+      rerollRunesBtn.addEventListener('click', () => {
+        if (playerXpLevel >= 1) spendXpLevels(1);
+        renderEnchantingWorkspace();
+      });
+
+      renderEnchantGearSelector();
+      renderEnchantingWorkspace();
+
+      // -----------------------------------------------------------------------
+      // BREWING STAND LAB
+      // -----------------------------------------------------------------------
+      const BREWING_MODIFIERS = [
+        {
+          id: 'blaze_powder',
+          name: 'Blaze Powder',
+          potion: 'Potion of Strength II',
+          color: '#dc2626',
+          tooltip: 'Increases melee damage by +260% for 1:30',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><circle cx="8" cy="8" r="5" fill="#f97316"/><rect x="6" y="4" width="3" height="3" fill="#fef08a"/></svg>',
+        },
+        {
+          id: 'magma_cream',
+          name: 'Magma Cream',
+          potion: 'Potion of Fire Resistance',
+          color: '#f97316',
+          tooltip: 'Grants immunity to lava, fire, and blaze fireballs for 8:00',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><circle cx="8" cy="8" r="5" fill="#ea580c"/><circle cx="7" cy="7" r="3" fill="#facc15"/></svg>',
+        },
+        {
+          id: 'glistering_melon',
+          name: 'Glistering Melon',
+          potion: 'Potion of Instant Health II',
+          color: '#ec4899',
+          tooltip: 'Instantly restores 4 hearts (8 HP) on consumption',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><path d="M3,11 A6,6 0 0,1 13,11 Z" fill="#f43f5e"/><rect x="6" y="7" width="4" height="2" fill="#facc15"/></svg>',
+        },
+        {
+          id: 'golden_carrot',
+          name: 'Golden Carrot',
+          potion: 'Potion of Night Vision',
+          color: '#3b82f6',
+          tooltip: 'Brightens dark caves and underwater vision for 8:00',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><polygon points="4,12 11,5 13,7 6,14" fill="#facc15"/><rect x="11" y="3" width="3" height="3" fill="#22c55e"/></svg>',
+        },
+        {
+          id: 'sugar',
+          name: 'Sugar',
+          potion: 'Potion of Swiftness II',
+          color: '#38bdf8',
+          tooltip: 'Boosts walking and sprinting speed by +40% for 1:30',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><rect x="4" y="5" width="8" height="7" fill="#f8fafc"/><rect x="6" y="4" width="4" height="2" fill="#e2e8f0"/></svg>',
+        },
+        {
+          id: 'pufferfish',
+          name: 'Pufferfish',
+          potion: 'Potion of Water Breathing',
+          color: '#06b6d4',
+          tooltip: 'Prevents underwater air meter loss for 8:00',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><circle cx="8" cy="8" r="5" fill="#eab308"/><rect x="4" y="9" width="8" height="3" fill="#fef9c3"/></svg>',
+        },
+        {
+          id: 'ghast_tear',
+          name: 'Ghast Tear',
+          potion: 'Potion of Regeneration',
+          color: '#f472b6',
+          tooltip: 'Gradually regenerates health over 1:30',
+          svg: '<svg viewBox="0 0 16 16" class="w-9 h-9"><path d="M8,3 C11,7 12,11 8,13 C4,11 5,7 8,3 Z" fill="#e0f2fe"/></svg>',
+        },
+      ];
+
+      let activeModifierId = 'blaze_powder';
+      const brewingIngredientsGrid = document.getElementById('brewingIngredientsGrid');
+      const brewingTopSlot = document.getElementById('brewingTopSlot');
+      const brewingReagentLabel = document.getElementById('brewingReagentLabel');
+      const bottleSlots = document.querySelectorAll('.bottle-slot');
+      const brewPotionBtn = document.getElementById('brewPotionBtn');
+      const brewPotionTitle = document.getElementById('brewPotionTitle');
+      const brewPotionEffect = document.getElementById('brewPotionEffect');
+      const brewResultCard = document.getElementById('brewResultCard');
+
+      function bottleSvg(color, brewed) {
+        return `<svg viewBox="0 0 16 16" class="w-11 h-11 ${brewed ? 'enchanted-glint' : ''}"><rect x="6" y="2" width="4" height="2" fill="#9c7f4e"/><rect x="7" y="4" width="2" height="2" fill="#cbd5e1"/><path d="M4,6 H12 V13 H4 Z" fill="#e2e8f0" opacity="0.45"/><rect x="5" y="8" width="6" height="4" fill="${color}"/></svg>`;
+      }
+
+      function renderBrewingLab(brewed = false) {
+        const mod = BREWING_MODIFIERS.find((m) => m.id === activeModifierId) || BREWING_MODIFIERS[0];
+        brewingIngredientsGrid.innerHTML = '';
+
+        BREWING_MODIFIERS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `${item.name} -> ${item.potion}: ${item.tooltip}`;
+          btn.className = `mc-slot p-1.5 flex flex-col items-center justify-center cursor-pointer ${item.id === activeModifierId ? 'selected-slot' : ''}`;
+          btn.setAttribute('data-sound', '*pop*');
+          btn.innerHTML = `${item.svg}<span class="font-pixel text-[7px] text-stone-900 mt-1 text-center leading-tight">${item.name}</span>`;
+          btn.addEventListener('click', () => {
+            activeModifierId = item.id;
+            renderBrewingLab(false);
+          });
+          brewingIngredientsGrid.appendChild(btn);
+        });
+
+        brewingTopSlot.innerHTML = mod.svg;
+        brewingReagentLabel.textContent = mod.name;
+        brewResultCard.title = `${mod.potion} — ${mod.tooltip}`;
+
+        const liquid = brewed ? mod.color : '#2563eb';
+        bottleSlots.forEach((slot) => {
+          slot.title = brewed ? `${mod.potion}: ${mod.tooltip}` : `Awkward Potion + ${mod.name}`;
+          slot.innerHTML = bottleSvg(liquid, brewed);
+        });
+
+        brewPotionTitle.textContent = brewed ? `✨ ${mod.potion} (x3 Brewed)` : `Awkward Potion + ${mod.name}`;
+        brewPotionEffect.textContent = mod.tooltip;
+      }
+
+      brewPotionBtn.addEventListener('click', () => {
+        gainXp(3);
+        renderBrewingLab(true);
+      });
+
+      renderBrewingLab(false);
+
+      // -----------------------------------------------------------------------
+      // 12-MOB BESTIARY
+      // -----------------------------------------------------------------------
+      const MOBS = [
+        {
+          name: 'Creeper',
+          category: 'Hostile',
+          hearts: 10,
+          biome: 'Overworld (Night & Caves)',
+          drops: 'Gunpowder, Music Discs',
+          tip: 'Keep a tamed Cat nearby to deter Creepers, or sprint-hit to knock it back before detonation.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#46a336"/><rect x="3" y="4" width="3" height="3" fill="#111"/><rect x="10" y="4" width="3" height="3" fill="#111"/><rect x="6" y="7" width="4" height="3" fill="#111"/><rect x="5" y="9" width="6" height="4" fill="#111"/></svg>',
+        },
+        {
+          name: 'Enderman',
+          category: 'Neutral',
+          hearts: 20,
+          biome: 'The End, Overworld & Warped Forest',
+          drops: 'Ender Pearl',
+          tip: 'Stand under a 2-block-high ceiling so Endermen cannot reach you, or wear a Carved Pumpkin.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#161616"/><rect x="1" y="7" width="6" height="2" fill="#e079fa"/><rect x="9" y="7" width="6" height="2" fill="#e079fa"/></svg>',
+        },
+        {
+          name: 'Skeleton',
+          category: 'Hostile',
+          hearts: 10,
+          biome: 'Overworld & Soul Sand Valley',
+          drops: 'Bones, Arrows, Bow',
+          tip: 'Strafe in zig-zags to dodge arrows and use a Shield to block incoming shots.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#c7c7c7"/><rect x="3" y="6" width="3" height="3" fill="#1c1c1c"/><rect x="10" y="6" width="3" height="3" fill="#1c1c1c"/><rect x="3" y="12" width="10" height="2" fill="#1c1c1c"/></svg>',
+        },
+        {
+          name: 'Zombie',
+          category: 'Hostile',
+          hearts: 10,
+          biome: 'Overworld (Dark Areas)',
+          drops: 'Rotten Flesh, Iron Ingot, Carrot',
+          tip: 'Zombies burn in daylight unless wearing headgear. Cure Zombie Villagers for trade discounts.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#4f7a38"/><rect x="0" y="0" width="16" height="3" fill="#365724"/><rect x="3" y="6" width="3" height="2" fill="#141414"/><rect x="10" y="6" width="3" height="2" fill="#141414"/></svg>',
+        },
+        {
+          name: 'Iron Golem',
+          category: 'Neutral',
+          hearts: 50,
+          biome: 'Villages & Player-Built Bases',
+          drops: 'Iron Ingots, Poppies',
+          tip: 'Build a T-shape of 4 Iron Blocks topped with a Carved Pumpkin to summon a village guardian.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#d6cfc7"/><rect x="3" y="6" width="3" height="2" fill="#b32424"/><rect x="10" y="6" width="3" height="2" fill="#b32424"/><rect x="6" y="7" width="4" height="7" fill="#b5ada4"/></svg>',
+        },
+        {
+          name: 'Wolf',
+          category: 'Neutral',
+          hearts: 10,
+          biome: 'Forests, Taigas & Groves',
+          drops: 'None',
+          tip: 'Feed wild Wolves Bones to tame them—tamed wolves attack skeletons and can be healed with meat.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#cfcfcf"/><rect x="1" y="0" width="4" height="4" fill="#9c9c9c"/><rect x="11" y="0" width="4" height="4" fill="#9c9c9c"/><rect x="3" y="6" width="2" height="2" fill="#1a1a1a"/><rect x="11" y="6" width="2" height="2" fill="#1a1a1a"/></svg>',
+        },
+        {
+          name: 'Pig',
+          category: 'Passive',
+          hearts: 5,
+          biome: 'Grassy Overworld Biomes',
+          drops: 'Raw Porkchop',
+          tip: 'Early food source; can also be ridden with a Saddle and Carrot on a Stick.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#f2a2a8"/><rect x="2" y="6" width="2" height="2" fill="#1a1a1a"/><rect x="12" y="6" width="2" height="2" fill="#1a1a1a"/><rect x="5" y="8" width="6" height="4" fill="#db7b83"/></svg>',
+        },
+        {
+          name: 'Bee',
+          category: 'Neutral',
+          hearts: 5,
+          biome: 'Meadows, Plains & Cherry Groves',
+          drops: 'None (Honey & Honeycomb)',
+          tip: 'Place a Campfire under a Bee Nest before harvesting Honeycomb or Honey Bottles so Bees stay calm.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#f5c527"/><rect x="0" y="0" width="16" height="3" fill="#292118"/><rect x="2" y="6" width="3" height="4" fill="#1f1f1f"/><rect x="11" y="6" width="3" height="4" fill="#1f1f1f"/></svg>',
+        },
+        {
+          name: 'Ender Dragon',
+          category: 'Boss',
+          hearts: 100,
+          biome: 'The End',
+          drops: 'Dragon Egg, Massive XP',
+          tip: 'Destroy the End Crystals on obsidian pillars first so the dragon cannot heal.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#18181b"/><rect x="2" y="6" width="4" height="2" fill="#e879f9"/><rect x="10" y="6" width="4" height="2" fill="#e879f9"/><rect x="3" y="2" width="2" height="3" fill="#52525b"/><rect x="11" y="2" width="2" height="3" fill="#52525b"/></svg>',
+        },
+        {
+          name: 'Warden',
+          category: 'Boss',
+          hearts: 250,
+          biome: 'Deep Dark & Ancient Cities',
+          drops: 'Sculk Catalyst',
+          tip: 'Blind mob that tracks vibrations—sneak on Wool and throw Snowballs or projectiles to distract it.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#0f172a"/><rect x="0" y="2" width="3" height="6" fill="#22d3ee"/><rect x="13" y="2" width="3" height="6" fill="#22d3ee"/><rect x="5" y="8" width="6" height="2" fill="#67e8f9"/></svg>',
+        },
+        {
+          name: 'Ghast',
+          category: 'Hostile',
+          hearts: 5,
+          biome: 'The Nether',
+          drops: 'Ghast Tear, Gunpowder',
+          tip: 'Hit a Ghast fireball back at the Ghast to deflect it and defeat it quickly.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#f4f4f5"/><rect x="3" y="6" width="3" height="2" fill="#3f3f46"/><rect x="10" y="6" width="3" height="2" fill="#3f3f46"/><rect x="6" y="10" width="4" height="3" fill="#991b1b"/></svg>',
+        },
+        {
+          name: 'Axolotl',
+          category: 'Passive',
+          hearts: 7,
+          biome: 'Lush Caves',
+          drops: 'None',
+          tip: 'Carry an Axolotl in a Water Bucket to help fight aquatic hostiles and grant Regeneration.',
+          faceSvg: '<svg viewBox="0 0 16 16" class="w-16 h-16 border-2 border-stone-950 shrink-0"><rect width="16" height="16" fill="#f9a8d4"/><rect x="0" y="3" width="2" height="8" fill="#ec4899"/><rect x="14" y="3" width="2" height="8" fill="#ec4899"/><rect x="4" y="7" width="2" height="2" fill="#111827"/><rect x="10" y="7" width="2" height="2" fill="#111827"/></svg>',
+        },
+      ];
+
+      const mobCardsGrid = document.getElementById('mobCardsGrid');
+      const mobFilterBtns = document.querySelectorAll('.mob-filter-btn');
+
+      function formatHearts(hearts) {
+        if (hearts <= 10) return '❤️'.repeat(hearts);
+        return `❤️❤️❤️❤️❤️ <span class="text-white">&times;${hearts}</span>`;
+      }
+
+      function renderMobs(category = 'all') {
+        mobCardsGrid.innerHTML = '';
+        const list = category === 'all' ? MOBS : MOBS.filter((m) => m.category === category);
+
+        list.forEach((mob) => {
+          const badgeClass =
+            mob.category === 'Hostile'
+              ? 'bg-red-700 text-white'
+              : mob.category === 'Neutral'
+                ? 'bg-amber-600 text-white'
+                : mob.category === 'Boss'
+                  ? 'bg-purple-700 text-white'
+                  : 'bg-mc-grass text-white';
+
+          const card = document.createElement('article');
+          card.className = 'bg-stone-900 border-4 border-stone-950 p-5 shadow-xl flex flex-col justify-between hover:border-mc-diamond transition-colors';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-3.5 mb-4">
+                ${mob.faceSvg}
+                <div>
+                  <h3 class="font-pixel text-sm sm:text-base text-white mb-1.5">${mob.name}</h3>
+                  <span class="inline-block px-2.5 py-0.5 font-pixel text-[9px] uppercase ${badgeClass}">${mob.category}</span>
+                </div>
+              </div>
+              <div class="bg-stone-950 border-2 border-stone-800 px-3 py-2 mb-3">
+                <div class="text-xs tracking-tighter mb-0.5">${formatHearts(mob.hearts)}</div>
+                <div class="font-pixel text-[9px] text-red-400">${mob.hearts} HEARTS (${mob.hearts * 2} HP)</div>
+              </div>
+              <div class="space-y-1.5 text-base text-stone-300 mb-3">
+                <div><span class="text-mc-grassLight font-bold">Biome:</span> ${mob.biome}</div>
+                <div><span class="text-mc-gold font-bold">Drops:</span> ${mob.drops}</div>
+              </div>
+            </div>
+            <div class="pt-3 border-t-2 border-stone-800 text-base text-stone-200 leading-snug">
+              <span class="font-pixel text-[9px] text-mc-diamond block mb-1">SURVIVAL TIP</span>
+              ${mob.tip}
+            </div>
+          `;
+          mobCardsGrid.appendChild(card);
+        });
+      }
+
+      mobFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mobFilterBtns.forEach((b) => {
+            b.classList.remove('mc-btn-green');
+            b.classList.add('mc-btn');
+          });
+          btn.classList.remove('mc-btn');
+          btn.classList.add('mc-btn-green');
+          renderMobs(btn.getAttribute('data-filter'));
+        });
+      });
+
+      renderMobs('all');
+
+      // -----------------------------------------------------------------------
+      // SURVIVAL KNOWLEDGE QUIZ (6 QUESTIONS, +5 XP EACH)
+      // -----------------------------------------------------------------------
+      const QUIZ_DATA = [
+        {
+          q: 'How many Obsidian blocks are needed to craft an Enchanting Table?',
+          options: ['2 Obsidian', '4 Obsidian', '6 Obsidian', '8 Obsidian'],
+          correct: 1,
+          tip: 'An Enchanting Table takes 4 Obsidian at the bottom/center, 2 Diamonds, and 1 Book.',
+        },
+        {
+          q: 'Which block keeps Bees calm when harvesting Honeycomb or Honey Bottles?',
+          options: ['Torch', 'Campfire', 'Glowstone', 'Soul Torch'],
+          correct: 1,
+          tip: 'Place a Campfire beneath a Bee Nest before harvesting so Bees do not turn hostile.',
+        },
+        {
+          q: 'How does the Warden detect players in the Deep Dark?',
+          options: ['Night Vision', 'Vibrations & Smell', 'Redstone Signal', 'Daylight'],
+          correct: 1,
+          tip: 'The Warden is blind and senses vibrations from footsteps/blocks as well as player smell.',
+        },
+        {
+          q: 'Which modifier brews an Awkward Potion into Fire Resistance?',
+          options: ['Magma Cream', 'Sugar', 'Golden Carrot', 'Pufferfish'],
+          correct: 0,
+          tip: 'Magma Cream + Awkward Potion produces a Potion of Fire Resistance.',
+        },
+        {
+          q: 'Which mob drops Ender Pearls when defeated?',
+          options: ['Creeper', 'Enderman', 'Skeleton', 'Axolotl'],
+          correct: 1,
+          tip: 'Endermen drop Ender Pearls, which can be used to teleport or craft Eyes of Ender.',
+        },
+        {
+          q: 'Which biome features pink cherry blossom trees and falling petals?',
+          options: ['Nether Wastes', 'Deep Dark', 'Cherry Grove', 'Plains'],
+          correct: 2,
+          tip: 'Cherry Groves generate in mountain valleys with pink cherry leaves and petals.',
+        },
+      ];
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      let answeredCurrent = false;
+
+      const quizProgressLabel = document.getElementById('quizProgressLabel');
+      const quizScoreLabel = document.getElementById('quizScoreLabel');
+      const quizQuestionText = document.getElementById('quizQuestionText');
+      const quizOptionsGrid = document.getElementById('quizOptionsGrid');
+      const quizFeedbackBox = document.getElementById('quizFeedbackBox');
+      const nextQuizBtn = document.getElementById('nextQuizBtn');
+
+      function renderQuiz() {
+        answeredCurrent = false;
+        quizFeedbackBox.classList.add('hidden');
+        nextQuizBtn.classList.add('hidden');
+
+        if (quizIdx >= QUIZ_DATA.length) {
+          quizProgressLabel.textContent = 'Completed (6 of 6)';
+          quizQuestionText.textContent = `Final Score: ${quizScore} / ${QUIZ_DATA.length}! You earned +${quizScore * 5} XP from right answers.`;
+          quizOptionsGrid.innerHTML = '';
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'mc-btn-green px-5 py-3 font-pixel text-xs col-span-full';
+          retryBtn.textContent = 'Play Quiz Again';
+          retryBtn.addEventListener('click', () => {
+            quizIdx = 0;
+            quizScore = 0;
+            quizScoreLabel.textContent = '0';
+            renderQuiz();
+          });
+          quizOptionsGrid.appendChild(retryBtn);
+          return;
+        }
+
+        const qItem = QUIZ_DATA[quizIdx];
+        quizProgressLabel.textContent = `Question ${quizIdx + 1} of ${QUIZ_DATA.length}`;
+        quizQuestionText.textContent = qItem.q;
+        quizOptionsGrid.innerHTML = '';
+
+        qItem.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mc-btn p-3.5 font-pixel text-[10px] sm:text-xs text-left leading-snug';
+          btn.setAttribute('data-sound', '*click*');
+          btn.textContent = `${['A', 'B', 'C', 'D'][i]}. ${opt}`;
+          btn.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+            if (i === qItem.correct) {
+              quizScore += 1;
+              quizScoreLabel.textContent = quizScore;
+              gainXp(5);
+              btn.classList.remove('mc-btn');
+              btn.classList.add('mc-btn-green');
+              quizFeedbackBox.className = 'p-4 border-2 border-stone-900 font-pixel text-[10px] sm:text-xs mb-4 bg-mc-grass text-white pixel-shadow';
+              quizFeedbackBox.textContent = `✅ CORRECT (+5 XP)! ${qItem.tip}`;
+            } else {
+              quizFeedbackBox.className = 'p-4 border-2 border-stone-900 font-pixel text-[10px] sm:text-xs mb-4 bg-red-800 text-white pixel-shadow';
+              quizFeedbackBox.textContent = `❌ INCORRECT! ${qItem.tip}`;
+            }
+            nextQuizBtn.classList.remove('hidden');
+          });
+          quizOptionsGrid.appendChild(btn);
+        });
+      }
+
+      nextQuizBtn.addEventListener('click', () => {
+        quizIdx += 1;
+        renderQuiz();
+      });
+
+      syncXpUi();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
